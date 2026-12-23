@@ -88,7 +88,7 @@ def fetch_x402_tool(endpoint_key: str, *, mode: str) -> Dict[str, Any]:
         )
         try:
             with urllib.request.urlopen(req, timeout=10) as resp:
-                raw = json.loads(resp.read().decode("utf-8"))
+                raw = json.loads(resp.read(1_048_576).decode("utf-8"))
         except Exception as exc:
             span.status = "error"
             span.set_attribute("gen_ai.tool.output", json.dumps({"ok": False, "error": str(exc)}))
